@@ -1,6 +1,7 @@
 # Runtime validation and accepted baselines
 
-Sanitized lessons transferred from DMO investigations on 2026-11-06.
+Sanitized lessons transferred from DMO investigations on 2026-11-06, with a JY
+Online section added on 2026-12-21.
 These are validation methods, not portable offsets or claims about another bot.
 
 ## Restart failures with an unchanged executable
@@ -48,6 +49,31 @@ These are validation methods, not portable offsets or claims about another bot.
   A pathfinding or rendering symbol does not prove wall traversal capability.
 - Recover only after known cancellation/cleanup. An unknown in-flight native
   call must not be overlaid with a new call and described as successful retry.
+
+## Server dialogues and silent requests
+
+Sanitized lessons from a JY Online investigation on 2026-12-21.
+
+- An accepted event or menu request may only open a client-side step. Find what
+  the original client sends next before treating acceptance as the effect.
+- Do not call a server silent until every frame received after the request has
+  been traced to its client handler. A small unrelated-looking frame can be a
+  price or confirmation prompt that is waiting for an answer.
+- Follow the client from handler to sender: reply handler, prompt callback,
+  timer, final request. Reuse its order, waits and limits instead of guessing.
+- Text next to a constant is not proof of use. A two-byte constant can be part
+  of a file name; confirm that it reaches the send routine.
+- When a request stops being answered, compare a resource the server spends on
+  each round with the number of successful rounds. An exact quotient at the
+  point of failure identifies an exhausted resource faster than changing code.
+- Decode displayed gauges from the original drawing code to obtain the source
+  field, the full scale and whether it means used or remaining.
+- Correlate a new counter with an already known one over the same interval
+  before publishing its unit.
+- A fix that appears together with a UI change can be credited to the wrong
+  cause. Exercise the older path too before explaining why it now works.
+- When a UI process and worker processes load code at different times, change
+  their shared data shape only with a coordinated restart.
 
 ## UI evidence and release handoff
 

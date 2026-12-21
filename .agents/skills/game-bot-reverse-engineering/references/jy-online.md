@@ -9,6 +9,11 @@
 - `K:\Information\Game\JY\Dev\jy-event\jyu_all_events_merged.sqlite`: previously discussed event database, not a verified source for every original condition.
 - Do not invent a binary path. Determine the current executable and build from the actual filesystem and process.
 
+## Verified project knowledge
+
+- `appendix-xvi/jy-bot`: protocol facts in `docs/protocol-notes.md` and `config/protocol-map.json`; online results in `docs/knowledge-base/`. Read `docs/knowledge-base/cave-practice.md` before work on practice, spirit, resting, hired helpers or the daily cave time.
+- `K:\Information\Game\JY\Bot\BotJY`: user-supplied path of the running bot. Its `docs/practice-spirit.md` maps those facts to code. Check that it exists before relying on it.
+
 ## Important known reliability issue
 
 Prior JYU event parsing has displayed condition type 31 as `上线N小时`. Those hour values were not established to be original server prerequisites. Query the event reliability notes and verify original condition semantics through client/server/runtime evidence. `UNKNOWN` is preferable to a confident wrong prerequisite.
